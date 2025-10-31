@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="brand"><a href="{{ url_for('home') }}">Galeria</a></div>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+            <div class="content">
+                <h2>Enviar imagem</h2>
+                <form action="{{ url_for('galeria') }}" method="post" enctype="multipart/form-data">
+                    <label for="file">Selecione um arquivo</label>
+                    <input name="file" type="file" required>
+                    <div style="margin-top:12px">
+                        <button type="submit" class="btn">Enviar</button>
+                    </div>
+                </form>
+                <div class="alerts">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                {% endwith %}
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-top:24px">
+            <h2 style="margin:8px 0">Galeria</h2>
+            <div class="grid">
+                {% for img in imagens %}
+                    <img src="/static/uploads/{{ img.filename }}" alt="Imagem" class="thumb">
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>
